@@ -1,0 +1,342 @@
+/* Global reset and box model */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+/* Element selectors */
+body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: linear-gradient(180deg, #f5f7fb 0%, #eef2ff 100%);
+}
+
+/* ID selector */
+#top {
+    scroll-behavior: smooth;
+}
+
+/* Header with Flexbox */
+header {
+    background: linear-gradient(120deg, #5a00c8, #9b1bff);
+    color: #fff;
+    padding: 12px 5%;
+    display: flex;               /* Flexbox */
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+/* Class selectors */
+.logo-text {
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+/* Nav using Flexbox */
+.nav-links {
+    display: flex;
+    gap: 15px;
+}
+
+/* Attribute selector + pseudo-class */
+.nav-links a[href] {
+    color: #fff;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+    padding: 4px 8px;
+    border-radius: 4px;
+}
+
+.nav-links a:hover {
+    background-color: rgba(255, 255, 255, 0.18);  /* pseudo-class */
+}
+
+/* Active link via class */
+.nav-links a.active {
+    background-color: rgba(0, 0, 0, 0.2);
+}
+
+/* Banner image */
+.banner {
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+    display: block;
+}
+
+/* Main container (Box model) */
+.container {
+    max-width: 1100px;
+    margin: 20px auto;
+    background-color: #fff;
+    padding: 20px 18px;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+}
+
+/* Heading style + pseudo-element */
+h2 {
+    color: #4a148c;
+    position: relative;
+    margin-bottom: 10px;
+}
+
+h2::after {                          /* pseudo-element */
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -6px;
+    width: 60px;
+    height: 3px;
+    background: linear-gradient(90deg, #5a00c8, #ff6ec7);
+    border-radius: 10px;
+}
+
+h3 {
+    color: #5a00c8;
+}
+
+/* Highlight span */
+.highlight {
+    color: #9b1bff;
+    font-weight: bold;
+}
+
+/* Lists */
+ul, ol {
+    margin-top: 5px;
+    padding-left: 20px;
+}
+
+/* Buttons (used for custom link styles if needed) */
+.btn-link {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 4px;
+    background-color: #5a00c8;
+    color: #fff;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.btn-link:hover {
+    background-color: #3a007f;
+}
+
+/* Tables */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+th, td {
+    border: 1px solid #cfd8dc;
+    padding: 8px;
+    text-align: left;
+}
+
+th {
+    background-color: #ede7f6;
+}
+
+/* Forms */
+.form-group {
+    margin-bottom: 12px;
+}
+
+label {
+    display: inline-block;
+    width: 190px;
+    font-weight: bold;
+    margin-bottom: 4px;
+}
+
+input, select, textarea {
+    padding: 7px;
+    width: 260px;
+    border-radius: 4px;
+    border: 1px solid #cbd5e1;
+    font-family: inherit;
+    font-size: 14px;
+}
+
+/* Input focus pseudo-class */
+input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: #9b1bff;
+    box-shadow: 0 0 0 2px rgba(155, 27, 255, 0.2);
+}
+
+textarea {
+    width: 360px;
+    height: 90px;
+}
+
+input[type="submit"] {
+    width: auto;
+    background-color: #5a00c8;
+    color: #fff;
+    border: none;
+    cursor: pointer;
+    padding: 8px 16px;
+    font-weight: bold;
+    border-radius: 4px;
+}
+
+input[type="submit"]:hover {
+    background-color: #3b0090;
+}
+
+/* Video section using Flexbox */
+.video-section {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    align-items: center;
+    margin-top: 15px;
+}
+
+.video-text {
+    flex: 1 1 250px;
+}
+
+.video-wrapper {
+    flex: 1 1 280px;
+}
+
+.video-wrapper iframe,
+.video-wrapper video {
+    width: 100%;
+    border-radius: 8px;
+    border: 2px solid #ede7f6;
+}
+
+/* Gallery using CSS Grid (Responsive) */
+.gallery-grid {
+    display: grid;                                      /* CSS Grid */
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 15px;
+}
+
+.gallery-item {
+    border-radius: 6px;
+    overflow: hidden;
+    box-shadow: 0 1px 6px rgba(0,0,0,0.1);
+    background-color: #f9f5ff;
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    display: block;
+}
+
+.gallery-item p {
+    margin: 8px;
+    font-size: 14px;
+}
+
+/* FAQ section */
+.faq-item {
+    margin-bottom: 10px;
+    border-bottom: 1px solid #e0e0e0;
+    padding-bottom: 6px;
+}
+
+.faq-question {
+    cursor: pointer;
+    font-weight: bold;
+    color: #4a148c;
+}
+
+.faq-question:hover {
+    color: #9b1bff;
+}
+
+.faq-answer {
+    display: none;
+    margin-top: 4px;
+}
+
+/* Audio section styling */
+.audio-container {
+    margin-top: 15px;
+    padding: 10px;
+    border-radius: 6px;
+    background-color: #f3e8ff;
+    border: 1px solid #e0c9ff;
+}
+
+/* Footer */
+footer {
+    background-color: #e0e0f5;
+    text-align: center;
+    padding: 10px;
+    margin-top: 20px;
+    font-size: 13px;
+}
+
+/* Responsive navigation for small screens */
+.menu-toggle {
+    display: none;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+/* Pseudo-class for links visited */
+a:visited {
+    color: inherit;
+}
+
+/* Media queries for responsiveness */
+@media (max-width: 768px) {
+    header {
+        flex-wrap: wrap;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .nav-links {
+        width: 100%;
+        margin-top: 8px;
+        flex-direction: column;
+        display: none;
+    }
+
+    .nav-links.show {
+        display: flex;
+    }
+
+    label {
+        width: 100%;
+    }
+
+    input, select, textarea {
+        width: 100%;
+    }
+
+    .video-section {
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        margin: 10px;
+        padding: 15px;
+    }
+
+    h1 {
+        font-size: 18px;
+    }
+}
